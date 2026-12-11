@@ -63,7 +63,9 @@ function draw(now){
 
 /* ---------- 3D window tilt + glare, spotlight on cards/keys/plans ---------- */
 var win=$('#appwin');
+var cm=$('.cta__mark');
 function tilt(){
+  if(cm){cm.style.setProperty('--lx',((P.x-.5)*30).toFixed(1)+'px');cm.style.setProperty('--ly',((P.y-.5)*20).toFixed(1)+'px')}
   if(!win)return;
   var rx=8+(P.y-.5)*-6,ry=(P.x-.5)*9;
   win.style.setProperty('--rx',rx.toFixed(2)+'deg');win.style.setProperty('--ry',ry.toFixed(2)+'deg');

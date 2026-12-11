@@ -180,6 +180,7 @@ def page(lang):
     js = "rc.js" if lang == "nl" else "../rc.js"
     def link(slug):
         return (up + slug + ".html") if lang == "nl" else (up + "en/" + slug + ".html")
+    imgs = "img/" if lang == "nl" else "../img/"
     home = up + ("index.html" if lang == "nl" else "en/index.html")
     logos_dir = up + "assets/logos/"
     h = []
@@ -193,7 +194,7 @@ def page(lang):
 
     # nav
     A('<header class="nav" id="nav"><div class="nav__in">'
-      f'<a class="nav__logo" href="{home}" aria-label="processmining.nu"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="8" cy="16" r="5" fill="#8b3dff"/><circle cx="24" cy="8" r="4" fill="#fff"/><circle cx="24" cy="24" r="4" fill="#fff"/><path d="M12 14 21 9M12 18l9 5" stroke="#8b3dff" stroke-width="2" stroke-linecap="round"/></svg><span>processmining<b>.nu</b></span></a>'
+      f'<a class="nav__logo" href="{home}" aria-label="processmining.nu"><img src="{imgs}neon-mark.webp" width="34" height="34" alt=""><span>processmining<b>.nu</b></span></a>'
       '<nav class="nav__links" aria-label="Hoofdmenu">' + "".join(f'<a href="{link(s)}">{E(n)}</a>' for s, n in t["nav"]) + '</nav>'
       f'<div class="nav__r"><a class="lang" href="{t["other"]}index.html" hreflang="{"en" if lang=="nl" else "nl"}">{t["other_l"]}</a><a class="btn btn--light btn--sm" href="{t["mail"]}">{E(t["navcta"])}</a></div>'
       '</div></header>\n<main id="main">\n')
@@ -305,11 +306,13 @@ def page(lang):
 
     # cta
     A('<section class="cta" id="cta"><div class="cta__bg" aria-hidden="true"></div><div class="wrap cta__in">'
+      f'<img class="cta__mark rv" src="{imgs}neon-mark.webp" width="220" height="220" alt="" loading="lazy">'
       f'<h2 class="rv">{E(t["cta_h"])}</h2><p class="rv">{E(t["cta_p"])}</p>'
       f'<a class="btn btn--light btn--lg rv" href="{t["mail"]}">{E(t["cta_b"])} {ic("arrow","glyph")}</a></div></section>\n</main>\n')
 
     # footer
     A('<footer class="foot"><div class="wrap foot__in">'
+      f'<img class="foot__logo" src="{imgs}neon-logo.webp" width="420" alt="processmining.nu" loading="lazy">'
       f'<p>{E(t["foot"])}</p><p class="small">{t["legal"]}</p><p class="small note">{E(t["live"])}</p></div>'
       '<div class="foot__wm" aria-hidden="true"><span>processmining.nu</span></div></footer>\n')
     A(f'<script>window.__PM={{items:{__import__("json").dumps([[i[0],i[2],i[3],i[4],i[5]] for i in items], ensure_ascii=False)},q:{__import__("json").dumps(t["demo_q"], ensure_ascii=False)}}};</script>\n')

@@ -245,3 +245,8 @@ kbd.press{transform:translateY(2px);border-bottom-width:1px;background:var(--p);
 /* outer outline only (union of all contours): dilate, then cut away the glyph */
 .hero h1 .xray{color:#fff;-webkit-text-fill-color:#fff;-webkit-text-stroke:0;letter-spacing:-.02em;filter:url(#outline) drop-shadow(0 0 8px rgba(164,104,255,.95)) drop-shadow(0 0 26px rgba(139,61,255,.8)) drop-shadow(0 0 60px rgba(139,61,255,.55))}
 .hero h1 .xray{letter-spacing:.015em}
+/* neon logo placements */
+.nav__logo img{display:block;filter:drop-shadow(0 0 6px rgba(139,61,255,.6));transition:filter .3s}.nav__logo:hover img{filter:drop-shadow(0 0 10px rgba(164,104,255,1))}
+.cta__mark{display:block;width:clamp(130px,16vw,220px);height:auto;margin:0 auto 18px;animation:float 6s ease-in-out infinite;transform:translate(var(--lx,0),var(--ly,0))}
+@keyframes float{50%{translate:0 -10px}}
+.foot__logo{display:block;width:min(420px,80vw);height:auto;margin:0 0 10px -14px}
