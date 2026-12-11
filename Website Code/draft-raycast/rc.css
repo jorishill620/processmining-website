@@ -234,3 +234,6 @@ kbd.press{transform:translateY(2px);border-bottom-width:1px;background:var(--p);
 .foot__wm{padding-bottom:5vw}.foot__wm span{transform:none}
 .hero h1{text-shadow:none}
 .hero h1 .xray{filter:none;text-shadow:0 0 28px rgba(164,104,255,.55)}
+/* doorgelicht: solid purple with a glow, no sweep */
+.hero h1 .xray::before,.hero h1 .xray::after{display:none}
+.hero h1 .xray{color:#a468ff;text-shadow:0 0 14px rgba(164,104,255,.9),0 0 42px rgba(139,61,255,.75),0 0 90px rgba(139,61,255,.5)}
