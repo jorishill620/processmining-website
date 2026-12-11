@@ -5,9 +5,9 @@
    ============================================================= */
 
 /* Admin bar (logged-in users only): keep the fixed menu below it. */
-.admin-bar .nav{top:32px}
-@media (max-width:782px){.admin-bar .nav{top:46px}}
-@media (max-width:600px){.admin-bar .nav{top:0}}
+.admin-bar .nav{top:48px}
+@media (max-width:782px){.admin-bar .nav{top:62px}}
+@media (max-width:600px){.admin-bar .nav{top:16px}}
 
 /* WordPress's standard "for screen readers only" text. Normally in the theme's
    CSS, which is switched off on our pages; plugins rely on it. */

@@ -59,7 +59,7 @@ of a page point at each other with `hreflang` links.
 ## Check
 
 - [ ] Every page in the table shows "design".
-- [ ] Home: the purple scroll thread draws as you scroll, the hero canvas runs, the product window demo loops, the chapter words appear, the logo strip moves, the menu "Voor wie" opens.
+- [ ] Home: the purple aurora background moves with the mouse, the app window tilts and its search demo loops, the connector keys light up one after another, "Meest gekozen" (Continuous) is highlighted, the menu "Voor wie" opens, and the neon logo shows in the menu, closing section and footer.
 - [ ] The floating pill appears after the hero and hides near the closing call-to-action; the header turns light over light sections.
 - [ ] Language switch (NL / EN) goes to the same page in the other language.
 - [ ] Phone: menu opens, no horizontal scrolling.

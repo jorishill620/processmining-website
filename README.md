@@ -5,13 +5,13 @@ Process mining as a managed subscription, sold as a **Coney Solutions** service.
 ```
 PM.nu Full Website/
 ├── Brand/ ……………………………… logo PNGs (mark, horizontal for light and dark backgrounds) + mark SVG
-├── Concept/CONCEPT.md ……… positioning, customers, pricing hypotheses, go-to-market, branding, scroll-thread spec, open items
+├── Concept/CONCEPT.md ……… positioning, customers, pricing hypotheses, go-to-market, branding, open items
 └── Website Code/
     ├── *.html ………………………… built Dutch pages (do not hand-edit)
     ├── en/*.html …………………… built English pages (do not hand-edit)
     ├── _src/nl, _src/en ……… page sources: THIS is what you edit (one <main> body per page)
     ├── _build/build.py ……… builds everything: python3 _build/build.py   (run from Website Code/)
-    ├── css/pm.css, js/site.js, js/thread.js, assets/ (logos, favicon)
+    ├── css/pm.css, js/site.js, fonts/, assets/ (logos, img = neon logo files, favicon)
     └── sitemap.xml, robots.txt, _headers, _redirects (generated)
 ```
 
@@ -37,5 +37,5 @@ Cloudflare Pages or Netlify: publish the `Website Code/` folder as-is (no build 
 - **Claims to confirm with the partners:** connector list and routes, "read-only", licences included, partner names.
 - **Privacy page:** placeholders for company details; legal review.
 - **English:** translated by Claude; have Michael (multilingual decisions) and a native reader check it.
-- **All process counts and percentages are illustrative demo data** (home page thread and diagram); the footer says so.
+- **All process counts and percentages are illustrative demo data** (home page app window and panels); the footer says so.
 - Style references (legencymedia.com, indisea.com) were not reachable from the build environment.

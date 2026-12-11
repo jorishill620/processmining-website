@@ -181,16 +181,22 @@ def ic(n, cls="ico"):
 
 E = html.escape
 
+SRC = False
+EN2NL = {"approach": "aanpak", "pricing": "prijzen", "connectors": "koppelingen", "examples": "voorbeelden", "about": "over-ons"}
+
+
 def page(lang):
     t = T[lang]
     up = t["up"]
     css = "rc.css" if lang == "nl" else "../rc.css"
     js = "rc.js" if lang == "nl" else "../rc.js"
     def link(slug):
+        if SRC:
+            return "{{link:%s}}" % EN2NL.get(slug, slug)
         return (up + slug + ".html") if lang == "nl" else (up + "en/" + slug + ".html")
-    imgs = "img/" if lang == "nl" else "../img/"
+    imgs = "{{root}}assets/img/" if SRC else ("img/" if lang == "nl" else "../img/")
     home = up + ("index.html" if lang == "nl" else "en/index.html")
-    logos_dir = up + "assets/logos/"
+    logos_dir = "{{root}}assets/logos/" if SRC else up + "assets/logos/"
     h = []
     A = h.append
     A(f'<!doctype html>\n<html lang="{t["lang"]}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
@@ -208,7 +214,7 @@ def page(lang):
       '</div></header>\n<main id="main">\n')
 
     # hero
-    A('<section class="hero" id="hero"><canvas class="hero__gl" id="gl" aria-hidden="true"></canvas><div class="hero__fade" aria-hidden="true"></div>'
+    A('<section class="hero" id="hero"><canvas class="hero__gl" id="gl" data-gl aria-hidden="true"></canvas><div class="hero__fade" aria-hidden="true"></div>'
       '<div class="hero__in">'
       f'<h1 class="rv">{E(t["h1a"])}<br><span class="xray" data-t="{E(t["h1b"])}">{E(t["h1b"])}</span></h1>'
       f'<p class="lead rv">{E(t["lead"])}</p>'
@@ -244,7 +250,7 @@ def page(lang):
         label = t["flow"][k]
         A(f'<g class="fn" data-n="{k}"><rect x="{x}" y="{y}" width="64" height="24" rx="7"/><text x="{x+32}" y="{y+16}" text-anchor="middle">{E(label)}</text></g>')
     A('<circle class="fdot" r="3.5" cx="0" cy="0"/></svg>'
-      '<div class="det__row"><span id="dnote"></span><span class="chip" id="dchip"></span></div>'
+      '<div class="det__row"><span id="dnote"></span><span class="dchip" id="dchip"></span></div>'
       '<div class="det__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'
       '</div></div>'
       f'<div class="pal__foot"><span class="kb"><b>{E(t["demo_open"])}</b><kbd id="kEnter">&#8629;</kbd></span><span class="sep"></span><span class="kb"><b>{E(t["demo_actions"])}</b><kbd>&#8984;</kbd><kbd>K</kbd></span>'
@@ -346,3 +352,19 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def write_src():
+    """One-off: turn the draft into the homepage sources of the real site (_src/<lang>/index.html)."""
+    import re, json
+    global SRC
+    SRC = True
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_src")
+    for lang in ("nl", "en"):
+        t = T[lang]
+        full = page(lang)
+        main = re.search(r'<main id="main">\n(.*?)</main>', full, re.S).group(1)
+        data = re.search(r'(<script>window\.__PM=.*?</script>)', full, re.S).group(1)
+        meta = "<!--meta\ntitle: %s\ndesc: %s\n-->\n" % ({"nl": "Process mining als abonnement", "en": "Process mining as a subscription"}[lang], t["desc"])
+        open(os.path.join(base, lang, "index.html"), "w", encoding="utf-8").write(meta + main.strip() + "\n" + data + "\n")
+        print("wrote _src/%s/index.html" % lang)

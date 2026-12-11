@@ -163,7 +163,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'pm-site', pm_site_asset( 'css/pm.css' ), array( 'pm-site-fonts' ), $version );
 	wp_enqueue_style( 'pm-site-wp', pm_site_asset( 'css/wordpress.css' ), array( 'pm-site' ), $version );
 	wp_enqueue_script( 'pm-site', pm_site_asset( 'js/site.js' ), array(), $version, true );
-	// Page scripts (scroll thread, hero canvas, chapters, demo), listed per template in the generated data.
+	// Page scripts (none at the moment; everything is in site.js), listed per template in the generated data.
 	$scripts = pm_site( 'scripts' );
 	if ( isset( $scripts[ $current ] ) ) {
 		foreach ( $scripts[ $current ] as $name ) {

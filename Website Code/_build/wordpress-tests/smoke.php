@@ -125,7 +125,7 @@ foreach ( $pages as $full => $p ) {
 	check( file_exists( $PLUGIN . 'templates/' . basename( $p['template'] ) ), "template file for $full" );
 }
 $sc = pm_site( 'scripts' );
-check( isset( $sc['pm-site/nl-home.php'], $sc['pm-site/en-home.php'] ) && in_array( 'demo', $sc['pm-site/nl-home.php'], true ) && in_array( 'chapters', $sc['pm-site/en-home.php'], true ), 'page scripts listed for both homes' );
+check( ! isset( $sc['pm-site/nl-home.php'] ) && ! isset( $sc['pm-site/en-home.php'] ), 'no extra page scripts (everything is in site.js)' );
 check( ! isset( $sc['pm-site/nl-aanpak.php'] ), 'no page scripts on sub pages' );
 
 /* 3. Connect all pages (admin) */
@@ -168,10 +168,10 @@ check( 0 === $bad, 'no template threw' );
 ob_start(); include $PLUGIN . 'templates/nl-home.php'; $nlh = ob_get_clean();
 ob_start(); include $PLUGIN . 'templates/nl-contact.php'; $nlc = ob_get_clean();
 check( false === strpos( $nlh, 'fcta' ) && false === strpos( $nlc, 'fcta' ), 'no floating pill' );
-check( 4 === substr_count( $nlh, 'class="chapter__cv"' ) && false !== strpos( $nlh, 'id="win"' ), 'chapters and product window on the home page' );
+check( false !== strpos( $nlh, 'data-gl' ) && false !== strpos( $nlh, 'id="appwin"' ) && false !== strpos( $nlh, 'class="keys"' ), 'aurora canvas, app window and connector keys on the home page' );
 ob_start(); include $PLUGIN . 'templates/en-home.php'; $en = ob_get_clean();
 check( false !== strpos( $en, 'href="https://stage.test/en/approach/"' ) || false !== strpos( $en, 'https://stage.test/en/' ), 'english home links to english pages' );
-check( false !== strpos( $en, 'data-labels=' ), 'thread data kept on home' );
+check( false !== strpos( $en, 'id="appwin"' ), 'app window kept on english home' );
 
 /* 6. Which template for which request */
 $Q = array( 'id' => $connected['en:aanpak'] );
@@ -196,10 +196,10 @@ $STYLES->registered = array( 'astra-theme-css' => (object) array( 'src' => 'http
 	'elementor-frontend' => (object) array( 'src' => 'https://x.test/wp-content/plugins/elementor/frontend.css' ), 'some-plugin' => (object) array( 'src' => 'https://x.test/wp-content/plugins/cookie/style.css' ) );
 do_action( 'wp_enqueue_scripts' );
 check( in_array( 'style:pm-site', $ENQ, true ) && in_array( 'script:pm-site', $ENQ, true ), 'our css and js are enqueued' );
-check( in_array( 'script:pm-site-thread', $ENQ, true ) && in_array( 'script:pm-site-chapters', $ENQ, true ) && in_array( 'script:pm-site-demo', $ENQ, true ), 'thread, chapters and demo scripts on the home page' );
+check( ! in_array( 'script:pm-site-thread', $ENQ, true ), 'no thread script any more' );
 check( $STYLES->queue === array( 'some-plugin' ), 'theme and builder css removed, other plugins kept: ' . implode( ',', $STYLES->queue ) );
 $ENQ = array(); $Q = array( 'id' => $connected['nl:aanpak'] ); do_action( 'wp_enqueue_scripts' );
-check( ! in_array( 'script:pm-site-thread', $ENQ, true ) && ! in_array( 'script:pm-site-demo', $ENQ, true ), 'page scripts not on other pages' );
+check( ! in_array( 'script:pm-site-demo', $ENQ, true ), 'no page scripts on other pages' );
 
 /* 8. SEO and hreflang */
 $Q = array( 'id' => $connected['nl:aanpak'] );

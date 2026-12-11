@@ -133,40 +133,35 @@ def logo_img(slug, name, cls="lg"):
     return f'<img class="{cls}" src="{{{{root}}}}assets/logos/{slug}.svg" alt="{name}" loading="lazy">'
 
 
-def sc_logo_marquee(lang):
-    t = T[lang]
-    imgs = "".join(f'<img src="{{{{root}}}}assets/logos/{s}.svg" alt="">' for s, _ in LOGOS) * 2
-    return (f'<div class="marq" aria-label="{t["logos_label"]}">\n  <p class="marq__lbl">{t["logos_label"]}</p>\n'
-            f'  <div class="marq__view"><div class="marq__track" aria-hidden="true">{imgs}</div></div>\n</div>')
-
-
 def sc_logo_grid(lang):
+    """connector keycaps (home page and connectors page)"""
     t = T[lang]
-    cards = "".join(f'<div class="lcard rv">{logo_img(s, n, "")}' + (f'<small>{n}</small>' if s in ("oracle", "salesforce") else "") + '</div>' for s, n in LOGOS)
-    more = f'<a class="lcard lcard--more rv" href="{href(lang, "contact", "")}">{t["logos_more_t"]} {t["logos_more_a"]} &rarr;</a>'
-    return f'<div class="logos">{cards}{more}</div>'
+    keys = "".join(f'<button type="button" class="key" style="--d:{i*0.11:.2f}s" aria-label="{n}"><span class="key__top"><img src="{{{{root}}}}assets/logos/{s}.svg" alt="" loading="lazy"></span><span class="key__tip">{n}</span></button>'
+                   for i, (s, n) in enumerate(LOGOS))
+    return f'<div class="keys" id="keys">{keys}</div>'
 
 
 def sc_plans(lang):
     out = []
     for p in T[lang]["plans"]:
         feats = "".join(f'<li><svg class="glyph"><use href="#i-check"/></svg>{f}</li>' for f in p["f"])
-        tag = f'<span class="tag">{p["tag"]}</span>' if p.get("tag") else ""
-        cls = "plan pop rv" if p.get("hot") else "plan rv"
-        btn = "btn btn--white" if p.get("hot") else "btn btn--ghost"
-        per = f' <small>{p["per"].strip()}</small>' if p["per"] else ""
-        out.append(f'<div class="{cls}">{tag}<h3>{p["n"]}</h3><p class="for">{p["for"]}</p>'
-                   f'<div class="amt">{p["amt"]}{per}</div><p class="one">{p["one"]}</p><ul>{feats}</ul>'
-                   f'<a class="{btn}" href="{href(lang, p["href"], "")}">{p["b"]}</a></div>')
-    return '<div class="price">' + "".join(out) + "</div>"
+        tag = f'<span class="ptag">{p["tag"]}</span>' if p.get("tag") else ""
+        cls = "plan plan--hot rv" if p.get("hot") else "plan rv"
+        btn = "btn btn--light" if p.get("hot") else "btn btn--glass"
+        per = f'<small>{p["per"]}</small>' if p["per"] else ""
+        out.append(f'<article class="{cls}"><div class="plan__glow" aria-hidden="true"></div><header><h3>{p["n"]}</h3>{tag}</header><p class="plan__for">{p["for"]}</p>'
+                   f'<p class="plan__amt">{p["amt"]}{per}</p><p class="plan__one">{p["one"]}</p><ul>{feats}</ul>'
+                   f'<a class="{btn}" href="{href(lang, p["href"], "")}">{p["b"]}</a></article>')
+    return '<div class="pgrid">' + "".join(out) + "</div>"
 
 
 def sc_cta(lang, end=False):
     t = T[lang]
-    attr = " data-end" if end else ""
-    return (f'<section class="cta" id="contact"{attr}>\n  <div class="wrap">\n    <h2 class="rv">{t["cta_h"]}</h2>\n    <p class="rv">{t["cta_p"]}</p>\n'
-            f'    <div class="btn-row rv">\n      <a class="btn btn--dark" href="mailto:{EMAIL}?subject={t["cta_s1"]}">{t["cta_b1"]} <svg class="glyph"><use href="#i-arrow"/></svg></a>\n'
-            f'      <a class="btn btn--outline" href="mailto:{EMAIL}?subject={t["cta_s2"]}">{t["cta_b2"]}</a>\n    </div>\n  </div>\n</section>')
+    return (f'<section class="cta" id="contact"><div class="cta__bg" aria-hidden="true"></div><div class="wrap cta__in">\n'
+            f'  <img class="cta__mark rv" src="{{{{root}}}}assets/img/neon-mark.webp" width="220" height="220" alt="" loading="lazy">\n'
+            f'  <h2 class="rv">{t["cta_h"]}</h2>\n  <p class="rv">{t["cta_p"]}</p>\n'
+            f'  <div class="btn-row rv"><a class="btn btn--light btn--lg" href="mailto:{EMAIL}?subject={t["cta_s1"]}">{t["cta_b1"]} <svg class="glyph"><use href="#i-arrow"/></svg></a>'
+            f'<a class="btn btn--glass btn--lg" href="mailto:{EMAIL}?subject={t["cta_s2"]}">{t["cta_b2"]}</a></div>\n</div></section>')
 
 
 def header(lang, slug_nl, nav_key):
@@ -180,21 +175,17 @@ def header(lang, slug_nl, nav_key):
     whoc = ' aria-current="true"' if nav_key == "who" else ""
     return f'''<a class="skip" href="#top">{t["skip"]}</a>
 <header class="nav" id="nav">
-  <div class="wrap nav__in">
-    <a class="logo" href="{href(lang, "index", "")}" aria-label="processmining.nu">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#8b3dff"/><path d="M9 16L23 9M9 16L23 23" stroke="#fff" stroke-width="2"/><circle cx="9" cy="16" r="3" fill="#fff"/><circle cx="23" cy="9" r="3" fill="#fff"/><circle cx="23" cy="23" r="3" fill="#fff"/></svg>
-      <span>processmining<b>.nu</b></span>
-    </a>
-    <nav class="menu" aria-label="Menu">
+  <div class="nav__in">
+    <a class="nav__logo" href="{href(lang, "index", "")}" aria-label="processmining.nu"><img src="{{{{root}}}}assets/img/neon-mark.webp" width="34" height="34" alt=""><span>processmining<b>.nu</b></span></a>
+    <nav class="nav__links" aria-label="Menu">
       <a href="{href(lang, "aanpak", "")}"{cur("approach")}>{n["approach"]}</a>
       <a href="{href(lang, "prijzen", "")}"{cur("pricing")}>{n["pricing"]}</a>
       <a href="{href(lang, "koppelingen", "")}"{cur("connectors")}>{n["connectors"]}</a>
       <div class="dd"><button class="dd__btn" type="button" aria-expanded="false" aria-haspopup="true"{whoc}>{n["who"]} <svg class="glyph"><use href="#i-chev"/></svg></button><div class="dd__menu">{who}</div></div>
       <a href="{href(lang, "over-ons", "")}"{cur("about")}>{n["about"]}</a>
-      <div class="menu__m">{lang_a}<a class="btn" href="{contact}">{n["cta"]}</a></div>
+      <div class="menu__m">{lang_a}<a class="btn btn--sm" href="{contact}">{n["cta"]}</a></div>
     </nav>
-    <div class="nav__r">{lang_a}<a class="btn" href="{contact}">{n["cta"]}</a></div>
-    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg class="glyph" viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    <div class="nav__r">{lang_a}<a class="btn btn--light btn--sm" href="{contact}">{n["cta"]}</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg class="glyph" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div>
   </div>
 </header>'''
 
@@ -202,23 +193,21 @@ def header(lang, slug_nl, nav_key):
 def footer(lang):
     t = T[lang]
     cols = "".join(
-        f'<div><h4>{h}</h4><ul>' + "".join(f'<li><a href="{href(lang, s, "")}">{l}</a></li>' for s, l in items) + "</ul></div>"
+        f'<div class="fcol"><h4>{h}</h4><ul>' + "".join(f'<li><a href="{href(lang, s, "")}">{l}</a></li>' for s, l in items) + "</ul></div>"
         for h, items in t["foot_cols"])
-    return f'''<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <a class="logo" href="{href(lang, "index", "")}"><span>processmining<b>.nu</b></span></a>
-        <p>{t["foot_tag"]}</p>
-        <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
-      </div>
-      {cols}
+    other = "en/index.html" if lang == "nl" else "../index.html"
+    return f'''<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <img class="foot__logo" src="{{{{root}}}}assets/img/neon-logo.webp" width="420" alt="processmining.nu" loading="lazy">
+      <p>{t["foot_tag"]}</p>
+      <a class="foot__mail" href="mailto:{EMAIL}"><svg class="glyph"><use href="#i-arrow"/></svg>{EMAIL}</a>
+      <a class="btn btn--light btn--sm foot__cta" href="mailto:{EMAIL}?subject={t["cta_s1"]}">{t["nav"]["cta"]}</a>
     </div>
+    <nav class="foot__cols" aria-label="Footer">{cols}</nav>
   </div>
+  <div class="wrap foot__legal"><span>{t["legal"]} &middot; {t["legal2"]}</span><span class="foot__r"><a href="{href(lang, "privacy", "")}">Privacy</a><a href="{other}" hreflang="{"en" if lang == "nl" else "nl"}">{t["other"]}</a></span></div>
   <div class="foot__wm" aria-hidden="true"><span>processmining.nu</span></div>
-  <div class="wrap">
-    <div class="legal"><span>{t["legal"]}</span><span>{t["legal2"]}</span></div>
-  </div>
 </footer>'''
 
 
@@ -233,7 +222,7 @@ def build_page(lang, slug_nl, slug_en):
     title = meta.get("title", slug) + t["suffix"]
     desc = meta.get("desc", "")
     # shortcodes
-    body = body.replace("{{logo_marquee}}", sc_logo_marquee(lang)).replace("{{logo_grid}}", sc_logo_grid(lang))
+    body = body.replace("{{logo_grid}}", sc_logo_grid(lang))
     body = body.replace("{{plans}}", sc_plans(lang)).replace("{{cta_end}}", sc_cta(lang, True)).replace("{{cta}}", sc_cta(lang))
     body = re.sub(r"\{\{link:([a-z0-9#-]+)\}\}", lambda m: href(lang, m.group(1), ""), body)
     # alternate languages
@@ -258,11 +247,11 @@ def build_page(lang, slug_nl, slug_en):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:locale" content="{t["locale"]}">
-<meta name="theme-color" content="#0a0a0f">
+<meta name="theme-color" content="#06060a">
 <link rel="icon" href="{{{{root}}}}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{{{root}}}}css/pm.css">
 </head>
 <body>
@@ -300,7 +289,7 @@ def main():
     open("robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
     open("_headers", "w").write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/css/*\n  Cache-Control: public, max-age=3600\n/js/*\n  Cache-Control: public, max-age=3600\n/assets/*\n  Cache-Control: public, max-age=86400\n")
     open("_redirects", "w").write("# Cloudflare Pages / Netlify. Clean URLs (/prijzen) work automatically for prijzen.html.\n# Add redirects from old addresses here.\n")
-    open("assets/favicon.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#8b3dff"/><path d="M9 16L23 9M9 16L23 23" stroke="#fff" stroke-width="2"/><circle cx="9" cy="16" r="3" fill="#fff"/><circle cx="23" cy="9" r="3" fill="#fff"/><circle cx="23" cy="23" r="3" fill="#fff"/></svg>')
+    open("assets/favicon.svg", "w").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="9" fill="#0a0a12" stroke="#8b3dff" stroke-width="2"/><path d="M10 16l11-6M10 16l11 6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="16" r="3.2" fill="#fff"/><circle cx="21.5" cy="10" r="2.8" fill="#fff"/><circle cx="21.5" cy="22" r="2.8" fill="#fff"/></svg>')
     print("built", len(urls) * 2 + 2, "pages")
 
 

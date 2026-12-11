@@ -41,7 +41,7 @@ TITLES = {
     "over-ons": ("Over ons", "About us"), "contact": ("Contact", "Contact"), "privacy": ("Privacy", "Privacy"),
 }
 FONTS = ("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600"
-         "&family=Montserrat:wght@600;700;800&display=swap")
+         "&family=Montserrat:wght@600;700;800&family=Geist+Mono:wght@400;500&display=swap")
 PHP = shutil.which("php") or "/opt/homebrew/bin/php"
 
 
@@ -219,6 +219,8 @@ def main():
         if js.endswith(".js"):
             shutil.copy(os.path.join(SITE, "js", js), os.path.join(OUT, "assets", "js", js))
     shutil.copytree(os.path.join(SITE, "assets", "logos"), os.path.join(OUT, "assets", "logos"))
+    shutil.copytree(os.path.join(SITE, "assets", "img"), os.path.join(OUT, "assets", "img"))
+    shutil.copytree(os.path.join(SITE, "fonts"), os.path.join(OUT, "assets", "fonts"))
 
     zpath = os.path.join(OUT_ROOT, PLUGIN + ".zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
