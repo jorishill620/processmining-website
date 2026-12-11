@@ -189,7 +189,7 @@ def page(lang):
       '<meta name="theme-color" content="#06060a">\n<link rel="icon" href="' + up + 'assets/favicon.svg" type="image/svg+xml">\n'
       '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
       '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Montserrat:wght@600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">\n'
-      f'<link rel="stylesheet" href="{css}">\n</head>\n<body>\n<a class="skip" href="#main">{t["skip"]}</a>\n')
+      f'<link rel="stylesheet" href="{css}">\n</head>\n<body>\n<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="outline" x="-5%" y="-10%" width="110%" height="125%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="ring"/><feFlood flood-color="#b88cff"/><feComposite in2="ring" operator="in"/></filter></svg>\n<a class="skip" href="#main">{t["skip"]}</a>\n')
 
     # nav
     A('<header class="nav" id="nav"><div class="nav__in">'

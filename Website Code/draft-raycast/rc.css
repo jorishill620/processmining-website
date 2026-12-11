@@ -240,3 +240,8 @@ kbd.press{transform:translateY(2px);border-bottom-width:1px;background:var(--p);
 /* doorgelicht: outline only, same glow */
 .hero h1 .xray{color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:2px #b88cff;text-shadow:none;filter:drop-shadow(0 0 8px rgba(164,104,255,.95)) drop-shadow(0 0 26px rgba(139,61,255,.8)) drop-shadow(0 0 60px rgba(139,61,255,.55))}
 @media (max-width:560px){.hero h1 .xray{-webkit-text-stroke-width:1.5px}}
+@font-face{font-family:"MontserratOutline";src:url(fonts/montserrat-latin-800-normal.woff2) format("woff2");font-weight:800}
+.hero h1 .xray{font-family:"MontserratOutline",var(--h)}
+/* outer outline only (union of all contours): dilate, then cut away the glyph */
+.hero h1 .xray{color:#fff;-webkit-text-fill-color:#fff;-webkit-text-stroke:0;letter-spacing:-.02em;filter:url(#outline) drop-shadow(0 0 8px rgba(164,104,255,.95)) drop-shadow(0 0 26px rgba(139,61,255,.8)) drop-shadow(0 0 60px rgba(139,61,255,.55))}
+.hero h1 .xray{letter-spacing:.015em}
