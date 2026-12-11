@@ -250,3 +250,18 @@ kbd.press{transform:translateY(2px);border-bottom-width:1px;background:var(--p);
 .cta__mark{display:block;width:clamp(130px,16vw,220px);height:auto;margin:0 auto 18px;animation:float 6s ease-in-out infinite;transform:translate(var(--lx,0),var(--ly,0))}
 @keyframes float{50%{translate:0 -10px}}
 .foot__logo{display:block;width:min(420px,80vw);height:auto;margin:0 0 10px -14px}
+/* proper footer */
+.foot{padding:70px 0 0}
+.foot__top{display:grid;grid-template-columns:1.2fr 1.8fr;gap:60px;padding-bottom:50px}
+.foot__brand{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.foot__brand p{color:#a9a6b8;font-size:15px;max-width:36ch}
+.foot__mail{display:inline-flex;align-items:center;gap:8px;color:#cdb8ff;font:500 14px var(--m)}.foot__mail:hover{color:#fff}
+.foot__cta{margin-top:6px}
+.foot__cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.fcol h4{font:500 12px var(--m);text-transform:uppercase;letter-spacing:.1em;color:var(--g);margin-bottom:16px}
+.fcol ul{display:flex;flex-direction:column;gap:11px}.fcol a{color:#d3d0e0;font-size:15px;transition:color .2s}.fcol a:hover{color:#fff;text-shadow:0 0 14px rgba(164,104,255,.9)}
+.foot__legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--line);font-size:13px;color:var(--g)}
+.foot__r{display:flex;gap:20px}.foot__r a:hover{color:#fff}
+@media (max-width:860px){.foot__top{grid-template-columns:1fr;gap:40px}.foot__cols{grid-template-columns:repeat(2,1fr)}}
+.conn{overflow-x:clip}
+@media (max-width:560px){.foot__wm span{font-size:11.4vw}}

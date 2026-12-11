@@ -80,6 +80,10 @@ T = {
   "legal": "&copy; 2026 processmining.nu, een dienst van Coney Solutions &middot; Procesbeelden zijn illustratief",
   "live": "Live ontwerp-concept. De huidige site blijft ongewijzigd.",
   "skip": "Naar de inhoud",
+  "fcols": [("Dienst", [("aanpak", "Aanpak"), ("prijzen", "Prijzen"), ("scan", "Process Scan"), ("koppelingen", "Koppelingen")]),
+            ("Voor wie", [("finance", "Finance"), ("internal-audit", "Internal audit"), ("accountants", "Accountants")]),
+            ("Bedrijf", [("over-ons", "Over ons"), ("voorbeelden", "Voorbeelden"), ("contact", "Contact"), ("privacy", "Privacy")])],
+  "fcontact": "Contact", "fmail_t": "Vragen? Mail ons.", "fby": "Een dienst van Coney Solutions",
  },
  "en": {
   "lang": "en", "loc": "en_GB", "dir": "en/", "up": "../../", "other": "../", "other_l": "NL",
@@ -150,6 +154,10 @@ T = {
   "legal": "&copy; 2026 processmining.nu, a service of Coney Solutions &middot; Process visuals are illustrative",
   "live": "Live design concept. The current site is unchanged.",
   "skip": "Skip to content",
+  "fcols": [("Service", [("approach", "Approach"), ("pricing", "Pricing"), ("scan", "Process Scan"), ("connectors", "Connectors")]),
+            ("Who it's for", [("finance", "Finance"), ("internal-audit", "Internal audit"), ("accountants", "Accountants")]),
+            ("Company", [("about", "About us"), ("examples", "Examples"), ("contact", "Contact"), ("privacy", "Privacy")])],
+  "fcontact": "Contact", "fmail_t": "Questions? Email us.", "fby": "A service of Coney Solutions",
  },
 }
 
@@ -311,9 +319,17 @@ def page(lang):
       f'<a class="btn btn--light btn--lg rv" href="{t["mail"]}">{E(t["cta_b"])} {ic("arrow","glyph")}</a></div></section>\n</main>\n')
 
     # footer
-    A('<footer class="foot"><div class="wrap foot__in">'
+    cols = "".join(f'<div class="fcol"><h4>{E(h)}</h4><ul>' + "".join(
+        f'<li><a href="{link(sl)}">{E(n)}</a></li>' for sl, n in items2) + '</ul></div>' for h, items2 in t["fcols"])
+    A('<footer class="foot"><div class="wrap foot__top">'
+      '<div class="foot__brand">'
       f'<img class="foot__logo" src="{imgs}neon-logo.webp" width="420" alt="processmining.nu" loading="lazy">'
-      f'<p>{E(t["foot"])}</p><p class="small">{t["legal"]}</p><p class="small note">{E(t["live"])}</p></div>'
+      f'<p>{E(t["foot"])}</p>'
+      f'<a class="foot__mail" href="mailto:info@processmining.nu">{ic("arrow","glyph")}info@processmining.nu</a>'
+      f'<a class="btn btn--light btn--sm foot__cta" href="{t["mail"]}">{E(t["navcta"])}</a></div>'
+      f'<nav class="foot__cols" aria-label="Footer">{cols}</nav></div>'
+      f'<div class="wrap foot__legal"><span>{t["legal"]}</span>'
+      f'<span class="foot__r"><a href="{link("privacy")}">Privacy</a><a href="{t["other"]}index.html" hreflang="{"en" if lang=="nl" else "nl"}">{t["other_l"]}</a></span></div>'
       '<div class="foot__wm" aria-hidden="true"><span>processmining.nu</span></div></footer>\n')
     A(f'<script>window.__PM={{items:{__import__("json").dumps([[i[0],i[2],i[3],i[4],i[5]] for i in items], ensure_ascii=False)},q:{__import__("json").dumps(t["demo_q"], ensure_ascii=False)}}};</script>\n')
     A(f'<script src="{js}" defer></script>\n</body>\n</html>\n')
