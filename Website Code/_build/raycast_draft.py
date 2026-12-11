@@ -48,6 +48,7 @@ T = {
   "var_names": ["Standaard", "Via goedkeuring", "Herstelroute", "Zonder bestelling"],
   "todo": ["Herstelroute terugbrengen naar < 8%", "Controle dubbele betalingen aanzetten", "Goedkeuring afdwingen boven € 5.000"],
   "dash_lbl": "Doorlooptijd (dagen)",
+  "own": [("Herstelroute", "Finance"), ("Dubbele betaling", "Audit"), ("Goedkeuring", "Inkoop")],
   "two_h": "Eén maandelijkse sessie.", "two_p": "Jij beslist, wij zorgen dat het beeld klopt.",
   "two2_h": "Signalen zodra het afwijkt.", "two2_p": "Het dashboard blijft live en wijst je de volgende afwijking.",
   "sess_t": "Maandsessie", "sess_tag": "voorbeeld",
@@ -117,6 +118,7 @@ T = {
   "var_names": ["Standard", "Via approval", "Rework route", "No order"],
   "todo": ["Bring rework route below 8%", "Switch on duplicate payment check", "Enforce approval above € 5,000"],
   "dash_lbl": "Lead time (days)",
+  "own": [("Rework route", "Finance"), ("Duplicate payment", "Audit"), ("Approval", "Purchasing")],
   "two_h": "One session a month.", "two_p": "You decide, we make sure the picture is right.",
   "two2_h": "Signals the moment it drifts.", "two2_p": "The dashboard stays live and points you to the next deviation.",
   "sess_t": "Monthly session", "sess_tag": "example",
@@ -199,8 +201,7 @@ def page(lang):
     # hero
     A('<section class="hero" id="hero"><canvas class="hero__gl" id="gl" aria-hidden="true"></canvas><div class="hero__fade" aria-hidden="true"></div>'
       '<div class="hero__in">'
-      f'<span class="badge rv"><i></i>{E(t["badge"])}</span>'
-      f'<h1 class="rv">{E(t["h1a"])}<br><span class="grad">{E(t["h1b"])}</span></h1>'
+      f'<h1 class="rv">{E(t["h1a"])}<br><span class="xray" data-t="{E(t["h1b"])}">{E(t["h1b"])}</span></h1>'
       f'<p class="lead rv">{E(t["lead"])}</p>'
       f'<div class="hero__cta rv"><a class="btn btn--light" href="{t["mail"]}">{E(t["cta1"])} {ic("arrow","glyph")}</a><a class="btn btn--glass" href="{link("prijzen" if lang=="nl" else "pricing")}">{E(t["cta2"])}</a></div>'
       f'<p class="mono rv">{E(t["cap"])}</p>'
@@ -269,7 +270,7 @@ def page(lang):
         elif k == "b":
             A('<div class="vars">' + "".join(f'<div class="vr" style="--w:{w}%;--j:{j}"><span>{E(n2)}</span><i></i></div>' for j, (n2, w) in enumerate(zip(t["var_names"], [100, 62, 24, 9]))) + '</div>')
         elif k == "c":
-            A('<ul class="todo">' + "".join(f'<li style="--j:{j}"><span class="cb">{ic("check","glyph")}</span>{E(x)}</li>' for j, x in enumerate(t["todo"])) + '</ul>')
+            A('<ul class="own">' + "".join(f'<li style="--j:{j}"><span>{E(a)}</span><i>{ic("arrow","glyph")}</i><b>{E(b)}</b></li>' for j, (a, b) in enumerate(t["own"])) + '</ul>')
         else:
             A(f'<div class="spark"><small>{E(t["dash_lbl"])}</small><svg viewBox="0 0 240 90" preserveAspectRatio="none"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b3dff" stop-opacity=".45"/><stop offset="1" stop-color="#8b3dff" stop-opacity="0"/></linearGradient></defs>'
               '<path class="sa" d="M0 60 L30 52 L60 58 L90 40 L120 46 L150 30 L180 38 L210 20 L240 24 L240 90 L0 90Z" fill="url(#sg)"/><path class="sl" pathLength="1" d="M0 60 L30 52 L60 58 L90 40 L120 46 L150 30 L180 38 L210 20 L240 24"/></svg><span class="live"><i></i>live</span></div>')
